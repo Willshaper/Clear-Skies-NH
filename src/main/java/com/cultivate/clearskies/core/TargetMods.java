@@ -18,7 +18,10 @@ public enum TargetMods implements ITargetMod {
         .setTargetClass("micdoodle8.mods.galacticraft.core.client.SkyProviderMoon")),
 
     GALACTICRAFT_MARS(new TargetModBuilder()
-        .setTargetClass("micdoodle8.mods.galacticraft.planets.mars.client.SkyProviderMars"));
+        .setTargetClass("micdoodle8.mods.galacticraft.planets.mars.client.SkyProviderMars")),
+
+    GALAXYSPACE(new TargetModBuilder()
+        .setTargetClass("galaxyspace.core.render.sky.SkyProviderBase"));
 
     private final TargetModBuilder builder;
 

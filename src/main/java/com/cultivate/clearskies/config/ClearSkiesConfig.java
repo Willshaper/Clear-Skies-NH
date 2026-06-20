@@ -31,8 +31,9 @@ public class ClearSkiesConfig {
     public static boolean botaniaSky = true;
 
     @Config.Comment({
-        "Also unify Galacticraft's planet skies (Moon, Mars).",
-        "No effect when the mod is disabled or Galacticraft is not installed." })
+        "Also unify Galacticraft and GalaxySpace planet skies (Moon, Mars, and GalaxySpace",
+        "planets such as Barnarda C, including PersonalSpace dimensions that borrow them).",
+        "No effect when the mod is disabled or those mods are not installed." })
     @Config.DefaultBoolean(true)
     @Config.Name("Galacticraft sky")
     public static boolean galacticraftSky = true;

@@ -29,7 +29,12 @@ public enum Mixins implements IMixins {
     GALACTICRAFT_MARS_SKY(new MixinBuilder("Unify Galacticraft's Mars sky")
         .addClientMixins("MixinSkyProviderMars")
         .setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.GALACTICRAFT_MARS));
+        .addRequiredMod(TargetMods.GALACTICRAFT_MARS)),
+
+    GALAXYSPACE_SKY(new MixinBuilder("Unify GalaxySpace's planet skies (also used by PersonalSpace)")
+        .addClientMixins("MixinGSSkyProviderBase")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.GALAXYSPACE));
 
     private final MixinBuilder builder;
 
