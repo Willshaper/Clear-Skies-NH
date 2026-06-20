@@ -1,16 +1,12 @@
 package com.cultivate.clearskies.mixins;
 
-import java.nio.FloatBuffer;
-
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.cultivate.clearskies.SkyUnifier;
 import com.cultivate.clearskies.config.ClearSkiesConfig;
 
 import net.minecraft.client.renderer.RenderGlobal;
@@ -49,10 +45,6 @@ import net.minecraft.client.renderer.RenderGlobal;
 @Mixin(value = RenderGlobal.class, priority = 900)
 public abstract class MixinRenderGlobal {
 
-    /** Scratch buffer for reading GL_COLOR_CLEAR_VALUE. Render thread only, so a single shared buffer is fine. */
-    @Unique
-    private static FloatBuffer clearskies$colorBuffer;
-
     /**
      * Upper sky dome: the single {@code glCallList} between {@code getSkyColor} and {@code getStarBrightness}.
      */
@@ -65,7 +57,7 @@ public abstract class MixinRenderGlobal {
         require = 1)
     private void clearskies$unifyUpperSky(float partialTicks, CallbackInfo ci) {
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.unifyUpperSky) {
-            clearskies$applyHorizonColor();
+            SkyUnifier.applyHorizonColor();
         }
     }
 
@@ -82,19 +74,7 @@ public abstract class MixinRenderGlobal {
         require = 1)
     private void clearskies$unifyLowerSky(float partialTicks, CallbackInfo ci) {
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.unifyLowerSky) {
-            clearskies$applyHorizonColor();
+            SkyUnifier.applyHorizonColor();
         }
-    }
-
-    /** Set the current GL color to the clear/fog color, so the next sky list is drawn in that color. */
-    @Unique
-    private void clearskies$applyHorizonColor() {
-        FloatBuffer buf = clearskies$colorBuffer;
-        if (buf == null) {
-            buf = clearskies$colorBuffer = BufferUtils.createFloatBuffer(16);
-        }
-        buf.clear();
-        GL11.glGetFloat(GL11.GL_COLOR_CLEAR_VALUE, buf);
-        GL11.glColor3f(buf.get(0), buf.get(1), buf.get(2));
     }
 }

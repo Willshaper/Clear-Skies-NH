@@ -23,12 +23,12 @@ import org.apache.logging.log4j.Logger;
     modid = ClearSkies.MODID,
     name = "Clear Skies",
     version = ClearSkies.VERSION,
-    dependencies = "required-after:gtnhlib;after:angelica",
+    dependencies = "required-after:gtnhlib;after:angelica;after:Botania;after:GalacticraftCore;after:GalacticraftMars",
     acceptedMinecraftVersions = "[1.7.10]")
 public class ClearSkies {
 
     public static final String MODID = "clearskies";
-    public static final String VERSION = "1.0.0";
+    public static final String VERSION = "1.1.0";
 
     public static final Logger LOG = LogManager.getLogger("ClearSkies");
 

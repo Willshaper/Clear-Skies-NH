@@ -2,8 +2,8 @@
   {
     "modid": "clearskies",
     "name": "Clear Skies",
-    "description": "Removes the visible border between the sky and the ground/void by unifying the sky color. Client-side only, designed to work alongside Angelica on Minecraft 1.7.10 / GTNH.",
-    "version": "1.0.0",
+    "description": "Removes the visible border between the sky and the ground/void by unifying the sky color. Works with the vanilla sky and with Botania (Garden of Glass) and Galacticraft (Moon/Mars) custom skies. Client-side only, designed to work alongside Angelica on Minecraft 1.7.10 / GTNH.",
+    "version": "1.1.0",
     "mcversion": "1.7.10",
     "authorList": [
       "Cultivate"

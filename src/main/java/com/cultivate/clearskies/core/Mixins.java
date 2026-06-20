@@ -4,16 +4,32 @@ import com.gtnewhorizon.gtnhmixins.builders.IMixins;
 import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
 /**
- * Declares the mixins shipped by Clear Skies and which side they apply on.
+ * Declares the mixins shipped by Clear Skies, their side, and their phase.
  *
- * <p>{@code MixinRenderGlobal} targets a client-only class, so it is registered as a CLIENT, EARLY
- * mixin. On a dedicated server this list resolves to empty and nothing is applied.</p>
+ * <p>The vanilla mixin targets a vanilla class, so it is EARLY. The Botania/Galacticraft mixins target
+ * mod classes, so they are LATE and are each gated on the presence of the exact renderer class they
+ * target (via {@link TargetMods}). All are CLIENT only — on a dedicated server this resolves to empty.</p>
  */
 public enum Mixins implements IMixins {
 
-    RENDER_GLOBAL_UNIFY_SKY(new MixinBuilder("Recolor the sky discs so there is no sky/ground border")
+    RENDER_GLOBAL_UNIFY_SKY(new MixinBuilder("Recolor the vanilla sky discs so there is no sky/ground border")
         .addClientMixins("MixinRenderGlobal")
-        .setPhase(Phase.EARLY));
+        .setPhase(Phase.EARLY)),
+
+    BOTANIA_SKYBLOCK_SKY(new MixinBuilder("Unify Botania's Garden of Glass (Skyblock) sky")
+        .addClientMixins("MixinSkyblockSkyRenderer")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.BOTANIA_SKYBLOCK)),
+
+    GALACTICRAFT_MOON_SKY(new MixinBuilder("Unify Galacticraft's Moon sky")
+        .addClientMixins("MixinSkyProviderMoon")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.GALACTICRAFT_MOON)),
+
+    GALACTICRAFT_MARS_SKY(new MixinBuilder("Unify Galacticraft's Mars sky")
+        .addClientMixins("MixinSkyProviderMars")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.GALACTICRAFT_MARS));
 
     private final MixinBuilder builder;
 

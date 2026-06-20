@@ -6,4 +6,12 @@
 // our raw GL11 calls through its state manager, exactly as it does for vanilla.
 dependencies {
     implementation("com.github.GTNewHorizons:GTNHLib:0.11.19:dev")
+
+    // compileOnly: needed only so the Mixin annotation processor can resolve the sky-renderer
+    // classes our late mixins target. NOT bundled and NOT required at runtime -- if a mod is
+    // absent in the pack, its late mixin is simply never queued (gated by TargetMods).
+    // The exact versions don't matter much: we target stable class names + the IRenderHandler
+    // render(float, WorldClient, Minecraft) signature.
+    compileOnly("com.github.GTNewHorizons:Botania:1.13.25-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Galacticraft:3.4.29-GTNH:dev") { transitive = false }
 }

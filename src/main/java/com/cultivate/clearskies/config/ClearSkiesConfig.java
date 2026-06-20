@@ -35,4 +35,20 @@ public class ClearSkiesConfig {
     @Config.DefaultBoolean(true)
     @Config.Name("Unify lower sky")
     public static boolean unifyLowerSky = true;
+
+    @Config.Comment({
+        "Apply the same sky unification to Botania's Garden of Glass (Skyblock) sky.",
+        "Only has any effect when Botania is installed." })
+    @Config.DefaultBoolean(true)
+    @Config.Name("Botania skyblock sky")
+    public static boolean botaniaSky = true;
+
+    @Config.Comment({
+        "Apply the same sky unification to Galacticraft's planet skies (Moon, Mars).",
+        "Recolors their sky dome and ground disc to the fog color so there is no horizon",
+        "border. The airless space dimensions (Orbit, Asteroids) have no ground disc and",
+        "are unaffected. Only has any effect when Galacticraft is installed." })
+    @Config.DefaultBoolean(true)
+    @Config.Name("Galacticraft planet skies")
+    public static boolean galacticraftSky = true;
 }
