@@ -4,6 +4,9 @@ A small **client-side** Minecraft **1.7.10 / GTNH** mod that removes the visible
 sky and the "ground"/void, so the sky reads as one continuous color with no hard horizon line.
 Built to run alongside **Angelica** (and works fine without it).
 
+Works with the **vanilla** sky and, as of 1.1.0, with the custom skies from **Botania** (Garden of
+Glass) and **Galacticraft** (Moon, Mars).
+
 ![what it fixes](docs/before-after.png)
 
 ## What it actually does
@@ -34,6 +37,21 @@ sunrise/sunset glow are left untouched.
 It does **not** recompute any colors of its own, so it always matches whatever the game, biome, weather,
 or other mods picked for the fog.
 
+### Custom skies (Botania / Galacticraft)
+
+Some mods replace the sky with their own `IRenderHandler`, so the vanilla `renderSky` mixin never runs
+there. For those, Clear Skies applies the same recolor to the mod's own renderer:
+
+| Sky | Renderer | What's recolored |
+|-----|----------|------------------|
+| Botania — Garden of Glass | `SkyblockSkyRenderer` | sky dome (no ground disc exists) |
+| Galacticraft — Moon | `SkyProviderMoon` | sky dome + ground disc |
+| Galacticraft — Mars | `SkyProviderMars` | sky dome + ground disc |
+
+Galacticraft's airless dimensions (Orbit, Asteroids) draw no ground disc, so there's no horizon border
+to remove and they're intentionally untouched. These are **late** mixins, each gated on its target
+renderer class being present, so they cost nothing if the mod isn't installed.
+
 ## Requirements
 
 * Minecraft 1.7.10 with Forge
@@ -45,8 +63,9 @@ or other mods picked for the fog.
 
 ## Install
 
-Drop the built jar (`build/libs/clearskies-1.0.0.jar`, **not** the `-dev` or `-sources` jar) into your
-`mods` folder alongside GTNHLib and UniMixins.
+Drop the built jar (`build/libs/clearskies-1.1.0.jar`, **not** the `-dev` or `-sources` jar) into your
+`mods` folder alongside GTNHLib and UniMixins. Prebuilt jars for each version are also kept in
+`releases/`.
 
 ## Configuration
 
@@ -58,9 +77,12 @@ restart needed):
 | `Enabled` | `true` | Master switch. Off = vanilla/Angelica sky again. |
 | `Unify upper sky` | `true` | Recolor the upper dome to the fog color (whole sky becomes one flat color). Set **false** to keep the natural blue overhead and only remove the lower seam. |
 | `Unify lower sky` | `true` | Recolor the lower "ground"/void plates to the fog color. This is the main border fix. |
+| `Botania skyblock sky` | `true` | Apply the fix to Botania's Garden of Glass sky. No effect without Botania. |
+| `Galacticraft planet skies` | `true` | Apply the fix to Galacticraft's Moon/Mars skies. No effect without Galacticraft. |
 
 If you want a **natural gradient with no hard line** (rather than a single flat color), set
-`Unify upper sky = false` and leave `Unify lower sky = true`.
+`Unify upper sky = false` and leave `Unify lower sky = true`. (The Botania/Galacticraft toggles only
+affect those mods' skies and are independent of the vanilla ones.)
 
 ## Building from source
 
