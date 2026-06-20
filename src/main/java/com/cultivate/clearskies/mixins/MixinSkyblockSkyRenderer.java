@@ -33,6 +33,7 @@ public abstract class MixinSkyblockSkyRenderer {
         at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glCallList(I)V", ordinal = 0),
         require = 1)
     private void clearskies$unifyBotaniaSky(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
+        SkyUnifier.logHookOnce("Botania");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.botaniaSky) {
             SkyUnifier.applyHorizonColor();
         }

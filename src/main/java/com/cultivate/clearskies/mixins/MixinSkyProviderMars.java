@@ -14,14 +14,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 
 /**
- * Unifies Galacticraft's Mars sky.
- *
- * <p>{@code SkyProviderMars.render} mirrors vanilla {@code renderSky}: it draws the sky dome
- * ({@code glCallList(glSkyList)}, the first {@code glCallList}) with the (reddish) sky color + fog, and
- * a ground disc ({@code glCallList(glSkyList2)} after {@code mc.thePlayer.getPosition}) with a darkened
- * sky color. We recolor both to the clear/fog color so the horizon border disappears.</p>
- *
- * <p>Same structure and approach as {@link MixinSkyProviderMoon}.</p>
+ * Unifies Galacticraft's Mars sky. Same structure and approach as {@link MixinSkyProviderMoon}:
+ * recolor the sky dome ({@code glCallList} ordinal 0) and the ground disc(s) (after
+ * {@code mc.thePlayer.getPosition}) to the clear/fog color. Both injects use {@code require = 0} and
+ * log once so a version mismatch on one anchor can't disable the other.
  */
 @Mixin(value = SkyProviderMars.class, remap = false)
 public abstract class MixinSkyProviderMars {
@@ -29,8 +25,9 @@ public abstract class MixinSkyProviderMars {
     @Inject(
         method = "render(FLnet/minecraft/client/multiplayer/WorldClient;Lnet/minecraft/client/Minecraft;)V",
         at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glCallList(I)V", ordinal = 0),
-        require = 1)
+        require = 0)
     private void clearskies$unifyMarsDome(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
+        SkyUnifier.logHookOnce("GC-Mars-Dome");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
             SkyUnifier.applyHorizonColor();
         }
@@ -41,8 +38,9 @@ public abstract class MixinSkyProviderMars {
         at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glCallList(I)V"),
         slice = @Slice(
             from = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityClientPlayerMP;getPosition(F)Lnet/minecraft/util/Vec3;", remap = true)),
-        require = 1)
+        require = 0)
     private void clearskies$unifyMarsGround(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
+        SkyUnifier.logHookOnce("GC-Mars-Ground");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
             SkyUnifier.applyHorizonColor();
         }

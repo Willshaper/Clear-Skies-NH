@@ -29,7 +29,7 @@ import org.apache.logging.log4j.Logger;
 public class ClearSkies {
 
     public static final String MODID = "clearskies";
-    public static final String VERSION = "1.2.0";
+    public static final String VERSION = "1.2.1";
 
     public static final Logger LOG = LogManager.getLogger("ClearSkies");
 
@@ -40,6 +40,8 @@ public class ClearSkies {
         } catch (ConfigException e) {
             LOG.error("Failed to register Clear Skies config; using defaults.", e);
         }
+        LOG.info("Clear Skies config loaded: enabled={}, botaniaSky={}, galacticraftSky={}",
+            ClearSkiesConfig.enabled, ClearSkiesConfig.botaniaSky, ClearSkiesConfig.galacticraftSky);
 
         // Re-read the config live when it's edited in-game. ConfigChangedEvent is client-only, so the
         // handler class must only be referenced on the client.

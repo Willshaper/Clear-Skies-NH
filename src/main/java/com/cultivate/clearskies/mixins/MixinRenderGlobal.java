@@ -56,6 +56,7 @@ public abstract class MixinRenderGlobal {
             to = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/WorldClient;getStarBrightness(F)F")),
         require = 1)
     private void clearskies$unifyUpperSky(float partialTicks, CallbackInfo ci) {
+        SkyUnifier.logHookOnce("Vanilla");
         if (ClearSkiesConfig.enabled) {
             SkyUnifier.applyHorizonColor();
         }
