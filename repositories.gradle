@@ -1,0 +1,7 @@
+// Additional repositories for dependencies.
+// The GTNH Maven and the common 1.7.10 repositories are already added by the
+// gtnhconvention plugin (includeWellKnownRepositories = true), so nothing extra
+// is required here for GTNHLib / UniMixins.
+
+repositories {
+}

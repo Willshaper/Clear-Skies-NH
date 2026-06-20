@@ -1,0 +1,9 @@
+// GTNHLib is used for the annotation-based config system (the in-game config GUI).
+// It is always present in GTNH, so we depend on the deobfuscated ":dev" artifact.
+// UniMixins (the mixin runtime) is added automatically because usesMixins = true.
+// We do NOT depend on Angelica: the mixin targets vanilla RenderGlobal, so the mod
+// works with or without Angelica. Angelica's GLSM redirector transparently routes
+// our raw GL11 calls through its state manager, exactly as it does for vanilla.
+dependencies {
+    implementation("com.github.GTNewHorizons:GTNHLib:0.11.19:dev")
+}
