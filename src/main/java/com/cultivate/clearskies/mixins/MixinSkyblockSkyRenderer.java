@@ -35,7 +35,7 @@ public abstract class MixinSkyblockSkyRenderer {
     private void clearskies$unifyBotaniaSky(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("Botania");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.botaniaSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onDome();
         }
     }
 }

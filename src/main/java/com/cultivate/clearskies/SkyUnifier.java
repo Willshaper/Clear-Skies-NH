@@ -9,53 +9,108 @@ import org.lwjgl.opengl.GL11;
 
 import com.cultivate.clearskies.config.ClearSkiesConfig;
 
+import net.minecraft.client.Minecraft;
+
 /**
- * Shared helper for the sky mixins.
+ * Shared logic for the sky mixins. Two modes (see {@link ClearSkiesConfig#blendMode}):
  *
- * <p>Sets the current GL draw color to the active clear/fog color, so that the next sky list/quad is
- * drawn in that color. Because the GL fog color equals the screen clear color, recoloring the sky
- * planes to it makes the whole sky one continuous color with no horizon border (see
- * {@code com.cultivate.clearskies.mixins.MixinRenderGlobal} for the full explanation).</p>
+ * <ul>
+ *   <li><b>Unify</b> (default): the whole sky becomes the <em>sky color</em> (e.g. the blue). The sky
+ *       color is captured from the dome draw, the dome is flattened by disabling its fog, and the ground
+ *       disc is recolored to the sky color ({@link #onDome()}/{@link #onGround()}); {@code MixinEntityRenderer}
+ *       also sets the framebuffer clear color to it (via {@link #fogOverride()}), so the background that
+ *       shows at the horizon matches too — no residual band.</li>
+ *   <li><b>Blend</b>: the dome keeps its natural sky-&gt;fog gradient; only the ground disc is recolored to
+ *       the fog/clear color so it joins the gradient smoothly (no hard line).</li>
+ * </ul>
  *
- * <p>All calls are plain {@code GL11} calls, identical to what the vanilla and mod sky renderers use,
- * so Angelica's GLSM redirector routes them through its state manager exactly as it does for those
- * renderers. Without Angelica they hit GL directly. {@code glGetFloat(GL_COLOR_CLEAR_VALUE)} is a
- * cached lookup under Angelica (no GPU stall) and a single harmless query per frame otherwise.</p>
+ * <p>All GL calls are plain {@code GL11}, matching the vanilla/mod renderers, so Angelica's GLSM
+ * redirector handles them consistently. Render thread only, so the shared buffers/fields are safe.</p>
  */
 public final class SkyUnifier {
 
-    /** Scratch buffer for reading GL_COLOR_CLEAR_VALUE. Render thread only, so one shared buffer is fine. */
-    private static FloatBuffer colorBuffer;
+    private static FloatBuffer buf;
 
-    /** Contexts that have already logged their one-shot diagnostic line. */
+    /** Sky color captured at the most recent dome draw. */
+    private static final float[] sky = { 1f, 1f, 1f };
+    /** Dimension whose sky color is currently captured, and which is being unified (not blended). */
+    private static int unifyDim = Integer.MIN_VALUE;
+
     private static final Set<String> LOGGED = ConcurrentHashMap.newKeySet();
 
     private SkyUnifier() {}
 
-    /**
-     * Logs once per context that this sky hook was actually reached at render time, along with the live
-     * config values it sees. This confirms whether a (late) mixin is applied and what the gating flags
-     * are. Quiet after the first hit per context, so it is safe to leave in.
-     */
+    /** One-shot diagnostic line per context: confirms a hook fired and the config it saw. */
     public static void logHookOnce(String context) {
         if (LOGGED.add(context)) {
             ClearSkies.LOG.info(
-                "[Clear Skies] '{}' sky hook reached. enabled={}, botaniaSky={}, galacticraftSky={}",
-                context,
-                ClearSkiesConfig.enabled,
-                ClearSkiesConfig.botaniaSky,
-                ClearSkiesConfig.galacticraftSky);
+                "[Clear Skies] '{}' sky hook reached. enabled={}, blendMode={}, botaniaSky={}, galacticraftSky={}, amunRaSky={}, twilightForestSky={}",
+                context, ClearSkiesConfig.enabled, ClearSkiesConfig.blendMode, ClearSkiesConfig.botaniaSky,
+                ClearSkiesConfig.galacticraftSky, ClearSkiesConfig.amunRaSky, ClearSkiesConfig.twilightForestSky);
         }
     }
 
-    /** Set the current GL color to the clear/fog color. */
-    public static void applyHorizonColor() {
-        FloatBuffer buf = colorBuffer;
-        if (buf == null) {
-            buf = colorBuffer = BufferUtils.createFloatBuffer(16);
+    /**
+     * Call just before the sky dome ({@code glSkyList}) is drawn. Captures the sky color the renderer
+     * just set, and (in unify mode) marks this dimension so the fog/clear color gets matched to it.
+     */
+    public static void onDome() {
+        final FloatBuffer b = buffer();
+        b.clear();
+        GL11.glGetFloat(GL11.GL_CURRENT_COLOR, b);
+        sky[0] = b.get(0);
+        sky[1] = b.get(1);
+        sky[2] = b.get(2);
+        if (!ClearSkiesConfig.blendMode) {
+            unifyDim = currentDimension();
+            // Flatten the dome: drawn with fog enabled, it would otherwise fade to the (unchanged)
+            // fog color near the horizon. Disabling fog leaves it a flat sky color. The renderers
+            // disable fog again right after the dome, so this is safe.
+            GL11.glDisable(GL11.GL_FOG);
+        } else {
+            unifyDim = Integer.MIN_VALUE;
         }
-        buf.clear();
-        GL11.glGetFloat(GL11.GL_COLOR_CLEAR_VALUE, buf);
-        GL11.glColor3f(buf.get(0), buf.get(1), buf.get(2));
+    }
+
+    /**
+     * Call just before a ground/void disc ({@code glSkyList2}) is drawn. Recolors it to the sky color
+     * (unify) or the fog/clear color (blend).
+     */
+    public static void onGround() {
+        if (ClearSkiesConfig.blendMode) {
+            final FloatBuffer b = buffer();
+            b.clear();
+            GL11.glGetFloat(GL11.GL_COLOR_CLEAR_VALUE, b);
+            GL11.glColor3f(b.get(0), b.get(1), b.get(2));
+        } else {
+            GL11.glColor3f(sky[0], sky[1], sky[2]);
+        }
+    }
+
+    /**
+     * @return the sky color to force the fog/clear color to, or {@code null} to leave it alone. Non-null
+     *         only in unify mode and only for the dimension whose dome was just captured, so blended or
+     *         unhandled dimensions keep their normal fog.
+     */
+    public static float[] fogOverride() {
+        if (ClearSkiesConfig.enabled && !ClearSkiesConfig.blendMode && unifyDim == currentDimension()) {
+            return sky;
+        }
+        return null;
+    }
+
+    private static int currentDimension() {
+        final Minecraft mc = Minecraft.getMinecraft();
+        if (mc == null || mc.theWorld == null || mc.theWorld.provider == null) {
+            return Integer.MIN_VALUE;
+        }
+        return mc.theWorld.provider.dimensionId;
+    }
+
+    private static FloatBuffer buffer() {
+        if (buf == null) {
+            buf = BufferUtils.createFloatBuffer(16);
+        }
+        return buf;
     }
 }

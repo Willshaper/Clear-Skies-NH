@@ -29,7 +29,7 @@ public abstract class MixinSkyProviderMars {
     private void clearskies$unifyMarsDome(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("GC-Mars-Dome");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onDome();
         }
     }
 
@@ -42,7 +42,7 @@ public abstract class MixinSkyProviderMars {
     private void clearskies$unifyMarsGround(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("GC-Mars-Ground");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onGround();
         }
     }
 }

@@ -3,7 +3,7 @@
     "modid": "clearskies",
     "name": "Clear Skies",
     "description": "Removes the visible border between the sky and the ground/void by unifying the sky color. Works with the vanilla sky (incl. Witchery's Spirit World and Thaumcraft's Outer Lands, which render vanilla-style) and with custom sky renderers from Botania (Garden of Glass), Galacticraft (Moon/Mars), GalaxySpace (planets, incl. PersonalSpace borrowed skies), AmunRa, and Twilight Forest. Client-side only, designed to work alongside Angelica on Minecraft 1.7.10 / GTNH.",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "mcversion": "1.7.10",
     "authorList": [
       "Cultivate"

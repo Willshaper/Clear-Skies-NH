@@ -75,8 +75,14 @@ restart needed):
 | Option | Default | Effect |
 |--------|---------|--------|
 | `Enabled` | `true` | Master switch. On = vanilla sky is unified (no horizon border). Off = Clear Skies does nothing. |
-| `Botania sky` | `true` | Also unify Botania's Garden of Glass sky. No effect when disabled or without Botania. |
-| `Galacticraft sky` | `true` | Also unify Galacticraft's Moon/Mars skies. No effect when disabled or without Galacticraft. |
+| `Blend instead of unify` | `false` | **false (Unify):** whole sky becomes one flat color — the **sky color** (e.g. the blue), not the drab fog color. **true (Blend):** keep the natural sky→horizon gradient but smooth out the hard line (the ground is recolored to the horizon/fog color so it joins seamlessly). Applies to every dimension. |
+| `Botania sky` | `true` | Also unify Botania's Garden of Glass sky. |
+| `Galacticraft sky` | `true` | Also unify Galacticraft (Moon/Mars) **and** GalaxySpace planet skies (incl. PersonalSpace borrowed skies). |
+| `AmunRa sky` | `true` | Also unify AmunRa's planet/mothership skies. |
+| `Twilight Forest sky` | `true` | Also unify the Twilight Forest sky. |
+
+(Dimensions that render with the vanilla sky and only tint the fog — e.g. Witchery's Spirit World,
+Thaumcraft's Outer Lands — follow the master `Enabled` switch and need no toggle of their own.)
 
 Changes apply **live** — Clear Skies re-reads its config as soon as you close the in-game config menu,
 and also reads it at startup.
@@ -84,11 +90,11 @@ and also reads it at startup.
 ## Building from source
 
 ```bash
-# Needs a JDK 17 or 21 to run Gradle.
+# The GTNH buildscript requires a JDK 25 to run Gradle (set JAVA_HOME accordingly).
 ./gradlew build
 ```
 
-The runnable mod is `build/libs/clearskies-1.2.0.jar`.
+The runnable mod is `build/libs/clearskies-1.5.0.jar`.
 
 ## How to verify the fix
 

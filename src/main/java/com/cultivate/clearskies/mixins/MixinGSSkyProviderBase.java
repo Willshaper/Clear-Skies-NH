@@ -35,7 +35,7 @@ public abstract class MixinGSSkyProviderBase {
     private void clearskies$gsDome(CallbackInfo ci) {
         SkyUnifier.logHookOnce("GalaxySpace-Dome");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onDome();
         }
     }
 
@@ -46,7 +46,7 @@ public abstract class MixinGSSkyProviderBase {
     private void clearskies$gsGround(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("GalaxySpace-Ground");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onGround();
         }
     }
 }

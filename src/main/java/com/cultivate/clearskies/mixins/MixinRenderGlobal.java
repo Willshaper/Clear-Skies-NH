@@ -58,7 +58,7 @@ public abstract class MixinRenderGlobal {
     private void clearskies$unifyUpperSky(float partialTicks, CallbackInfo ci) {
         SkyUnifier.logHookOnce("Vanilla");
         if (ClearSkiesConfig.enabled) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onDome();
         }
     }
 
@@ -75,7 +75,7 @@ public abstract class MixinRenderGlobal {
         require = 1)
     private void clearskies$unifyLowerSky(float partialTicks, CallbackInfo ci) {
         if (ClearSkiesConfig.enabled) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onGround();
         }
     }
 }

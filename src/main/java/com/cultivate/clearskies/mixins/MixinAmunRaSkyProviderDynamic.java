@@ -35,7 +35,7 @@ public abstract class MixinAmunRaSkyProviderDynamic {
     private void clearskies$amunRaDome(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("AmunRa-Dome");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.amunRaSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onDome();
         }
     }
 
@@ -48,7 +48,7 @@ public abstract class MixinAmunRaSkyProviderDynamic {
     private void clearskies$amunRaGround(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("AmunRa-Ground");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.amunRaSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onGround();
         }
     }
 }

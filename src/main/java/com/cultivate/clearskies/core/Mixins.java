@@ -16,6 +16,10 @@ public enum Mixins implements IMixins {
         .addClientMixins("MixinRenderGlobal")
         .setPhase(Phase.EARLY)),
 
+    ENTITY_RENDERER_FOG(new MixinBuilder("Match the fog/clear color to the sky color in unify mode")
+        .addClientMixins("MixinEntityRenderer")
+        .setPhase(Phase.EARLY)),
+
     BOTANIA_SKYBLOCK_SKY(new MixinBuilder("Unify Botania's Garden of Glass (Skyblock) sky")
         .addClientMixins("MixinSkyblockSkyRenderer")
         .setPhase(Phase.LATE)

@@ -37,7 +37,7 @@ public abstract class MixinSkyProviderMoon {
     private void clearskies$unifyMoonDome(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("GC-Moon-Dome");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onDome();
         }
     }
 
@@ -50,7 +50,7 @@ public abstract class MixinSkyProviderMoon {
     private void clearskies$unifyMoonGround(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("GC-Moon-Ground");
         if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
-            SkyUnifier.applyHorizonColor();
+            SkyUnifier.onGround();
         }
     }
 }
