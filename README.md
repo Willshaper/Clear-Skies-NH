@@ -63,7 +63,7 @@ renderer class being present, so they cost nothing if the mod isn't installed.
 
 ## Install
 
-Drop the built jar (`build/libs/clearskies-1.1.0.jar`, **not** the `-dev` or `-sources` jar) into your
+Drop the built jar (`build/libs/clearskies-1.2.0.jar`, **not** the `-dev` or `-sources` jar) into your
 `mods` folder alongside GTNHLib and UniMixins. Prebuilt jars for each version are also kept in
 `releases/`.
 
@@ -74,15 +74,12 @@ restart needed):
 
 | Option | Default | Effect |
 |--------|---------|--------|
-| `Enabled` | `true` | Master switch. Off = vanilla/Angelica sky again. |
-| `Unify upper sky` | `true` | Recolor the upper dome to the fog color (whole sky becomes one flat color). Set **false** to keep the natural blue overhead and only remove the lower seam. |
-| `Unify lower sky` | `true` | Recolor the lower "ground"/void plates to the fog color. This is the main border fix. |
-| `Botania skyblock sky` | `true` | Apply the fix to Botania's Garden of Glass sky. No effect without Botania. |
-| `Galacticraft planet skies` | `true` | Apply the fix to Galacticraft's Moon/Mars skies. No effect without Galacticraft. |
+| `Enabled` | `true` | Master switch. On = vanilla sky is unified (no horizon border). Off = Clear Skies does nothing. |
+| `Botania sky` | `true` | Also unify Botania's Garden of Glass sky. No effect when disabled or without Botania. |
+| `Galacticraft sky` | `true` | Also unify Galacticraft's Moon/Mars skies. No effect when disabled or without Galacticraft. |
 
-If you want a **natural gradient with no hard line** (rather than a single flat color), set
-`Unify upper sky = false` and leave `Unify lower sky = true`. (The Botania/Galacticraft toggles only
-affect those mods' skies and are independent of the vanilla ones.)
+Changes apply **live** — Clear Skies re-reads its config as soon as you close the in-game config menu,
+and also reads it at startup.
 
 ## Building from source
 
@@ -91,14 +88,14 @@ affect those mods' skies and are independent of the vanilla ones.)
 ./gradlew build
 ```
 
-The runnable mod is `build/libs/clearskies-1.0.0.jar`.
+The runnable mod is `build/libs/clearskies-1.2.0.jar`.
 
 ## How to verify the fix
 
 1. Launch GTNH with Angelica and **no shaderpack**.
 2. Go somewhere the seam is obvious — a mountain top at night works well (that's the screenshot case).
-3. With the mod off (`Enabled = false`) you should see the hard sky/ground line; turning it on should
-   make the sky uniform. Toggle `Unify upper sky` to compare "flat color" vs "natural gradient".
+3. With the mod off (`Enabled = false`) you should see the hard sky/ground line; turning it on (and
+   closing the config menu) should make the sky uniform immediately.
 
 If an injection ever fails to find its target (e.g. another mod rewired `renderSky` first), set
 `usesMixinDebug = true` in `gradle.properties`, rebuild, and check the log — the mixin uses

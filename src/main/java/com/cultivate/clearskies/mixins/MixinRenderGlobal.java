@@ -56,7 +56,7 @@ public abstract class MixinRenderGlobal {
             to = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/WorldClient;getStarBrightness(F)F")),
         require = 1)
     private void clearskies$unifyUpperSky(float partialTicks, CallbackInfo ci) {
-        if (ClearSkiesConfig.enabled && ClearSkiesConfig.unifyUpperSky) {
+        if (ClearSkiesConfig.enabled) {
             SkyUnifier.applyHorizonColor();
         }
     }
@@ -73,7 +73,7 @@ public abstract class MixinRenderGlobal {
             from = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityClientPlayerMP;getPosition(F)Lnet/minecraft/util/Vec3;")),
         require = 1)
     private void clearskies$unifyLowerSky(float partialTicks, CallbackInfo ci) {
-        if (ClearSkiesConfig.enabled && ClearSkiesConfig.unifyLowerSky) {
+        if (ClearSkiesConfig.enabled) {
             SkyUnifier.applyHorizonColor();
         }
     }

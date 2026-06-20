@@ -4,6 +4,7 @@ import com.cultivate.clearskies.config.ClearSkiesConfig;
 import com.gtnewhorizon.gtnhlib.config.ConfigException;
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
@@ -28,7 +29,7 @@ import org.apache.logging.log4j.Logger;
 public class ClearSkies {
 
     public static final String MODID = "clearskies";
-    public static final String VERSION = "1.1.0";
+    public static final String VERSION = "1.2.0";
 
     public static final Logger LOG = LogManager.getLogger("ClearSkies");
 
@@ -38,6 +39,12 @@ public class ClearSkies {
             ConfigurationManager.registerConfig(ClearSkiesConfig.class);
         } catch (ConfigException e) {
             LOG.error("Failed to register Clear Skies config; using defaults.", e);
+        }
+
+        // Re-read the config live when it's edited in-game. ConfigChangedEvent is client-only, so the
+        // handler class must only be referenced on the client.
+        if (event.getSide().isClient()) {
+            FMLCommonHandler.instance().bus().register(new ClearSkiesConfigHandler());
         }
     }
 }
