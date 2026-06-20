@@ -34,7 +34,17 @@ public enum Mixins implements IMixins {
     GALAXYSPACE_SKY(new MixinBuilder("Unify GalaxySpace's planet skies (also used by PersonalSpace)")
         .addClientMixins("MixinGSSkyProviderBase")
         .setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.GALAXYSPACE));
+        .addRequiredMod(TargetMods.GALAXYSPACE)),
+
+    AMUNRA_SKY(new MixinBuilder("Unify AmunRa's planet skies")
+        .addClientMixins("MixinAmunRaSkyProviderDynamic")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.AMUNRA)),
+
+    TWILIGHT_FOREST_SKY(new MixinBuilder("Unify the Twilight Forest sky")
+        .addClientMixins("MixinTFSkyRenderer")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.TWILIGHT_FOREST));
 
     private final MixinBuilder builder;
 

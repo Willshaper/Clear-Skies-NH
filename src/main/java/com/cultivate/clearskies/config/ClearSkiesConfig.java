@@ -37,4 +37,22 @@ public class ClearSkiesConfig {
     @Config.DefaultBoolean(true)
     @Config.Name("Galacticraft sky")
     public static boolean galacticraftSky = true;
+
+    @Config.Comment({
+        "Also unify AmunRa's planet/mothership skies.",
+        "No effect when the mod is disabled or AmunRa is not installed." })
+    @Config.DefaultBoolean(true)
+    @Config.Name("AmunRa sky")
+    public static boolean amunRaSky = true;
+
+    @Config.Comment({
+        "Also unify the Twilight Forest sky.",
+        "No effect when the mod is disabled or Twilight Forest is not installed." })
+    @Config.DefaultBoolean(true)
+    @Config.Name("Twilight Forest sky")
+    public static boolean twilightForestSky = true;
+
+    // Note: dimensions that render with the vanilla sky and only customize the sky/fog color
+    // (e.g. Witchery's Spirit World, Thaumcraft's Outer Lands) are handled by the main vanilla
+    // mixin and follow the master "Enabled" switch -- they need no toggle of their own.
 }

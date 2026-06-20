@@ -39,3 +39,6 @@ layout.json
 
 # Local build logs
 build-log*.txt
+
+# Local compile-only mod jars (other mods, not redistributed)
+libs/

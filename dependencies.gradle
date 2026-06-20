@@ -17,4 +17,11 @@ dependencies {
     // GalaxySpace is a Galacticraft add-on; its planet skies (e.g. Barnarda C, used by
     // PersonalSpace's borrowed sky) all extend galaxyspace.core.render.sky.SkyProviderBase.
     compileOnly("com.github.GTNewHorizons:Galaxy-Space-GTNH:1.1.139-GTNH:dev") { transitive = false }
+
+    // Twilight Forest and AmunRa aren't on the GTNH maven, so we compile against the exact pack jars
+    // (in libs/). compileOnly => not bundled and not required at runtime; the mixins are gated on the
+    // target class being present (TargetMods). Using the pack's own versions guarantees the injection
+    // points match the user's runtime exactly.
+    compileOnly(files("libs/TwilightForest-2.7.33.jar"))
+    compileOnly(files("libs/AmunRa-GC-0.8.12.jar"))
 }

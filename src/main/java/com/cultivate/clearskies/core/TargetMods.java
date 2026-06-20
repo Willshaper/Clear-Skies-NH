@@ -21,7 +21,13 @@ public enum TargetMods implements ITargetMod {
         .setTargetClass("micdoodle8.mods.galacticraft.planets.mars.client.SkyProviderMars")),
 
     GALAXYSPACE(new TargetModBuilder()
-        .setTargetClass("galaxyspace.core.render.sky.SkyProviderBase"));
+        .setTargetClass("galaxyspace.core.render.sky.SkyProviderBase")),
+
+    AMUNRA(new TargetModBuilder()
+        .setTargetClass("de.katzenpapst.amunra.world.SkyProviderDynamic")),
+
+    TWILIGHT_FOREST(new TargetModBuilder()
+        .setTargetClass("twilightforest.client.renderer.TFSkyRenderer"));
 
     private final TargetModBuilder builder;
 
