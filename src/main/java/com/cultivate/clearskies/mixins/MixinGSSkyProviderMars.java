@@ -1,43 +1,53 @@
 package com.cultivate.clearskies.mixins;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.cultivate.clearskies.SkyUnifier;
 import com.cultivate.clearskies.config.ClearSkiesConfig;
 
+import galaxyspace.BarnardsSystem.planets.barnardaC.dimension.sky.SkyProviderBarnardaC;
 import galaxyspace.SolarSystem.planets.mars.dimension.sky.SkyProviderMars;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.WorldClient;
 
 /**
- * Unifies GalaxySpace's Mars sky.
+ * Replaces GalaxySpace's Mars sky with the Barnarda C sky.
  *
- * <p>Unlike most GalaxySpace planets (which inherit {@code SkyProviderBase}'s {@code render} and are
- * covered by {@link MixinGSSkyProviderBase}), {@code SkyProviderMars} overrides {@code render}: it draws
- * the dome via the base {@code renderSkyList()} (so the dome is already handled) but paints the brown
- * atmosphere/ground as custom {@code Tessellator} geometry — a gradient built from
- * {@code setColorRGBA_F} calls — instead of the standard ground disc. So in unify mode we recolor every
- * one of those atmosphere vertices to the captured sky color (keeping their alpha), which flattens the
- * brown band into the sky color. In blend mode we leave GalaxySpace's natural atmosphere gradient alone.</p>
+ * <p>Mars's own {@code SkyProviderMars} overrides {@code render()} and paints a bespoke
+ * atmosphere/ground as inline {@code Tessellator} geometry that doesn't fit the standard sky-disc model,
+ * so it can't be cleanly unified by recoloring. {@code SkyProviderBarnardaC}, by contrast, inherits
+ * {@code SkyProviderBase}'s standard {@code render()} (dome via {@code renderSkyList} + ground via
+ * {@code renderSkyList2}, both handled by {@link MixinGSSkyProviderBase}) and casts nothing
+ * dimension-specific, so it renders and unifies correctly in any dimension.</p>
  *
- * <p>Mod class → {@code remap = false}; the {@code Tessellator} target is a Minecraft method so its
- * {@code @At} sets {@code remap = true}.</p>
+ * <p>So when the mod is enabled, we cancel Mars's own render and delegate to a cached Barnarda C sky
+ * instead — it unifies via the normal path and inherits the clear/fog handling in
+ * {@code MixinEntityRenderer}. The instance is created lazily on the render thread (its constructor
+ * builds GL display lists) and reused.</p>
  */
 @Mixin(value = SkyProviderMars.class, remap = false)
 public abstract class MixinGSSkyProviderMars {
 
-    @ModifyArgs(
+    @Unique
+    private static SkyProviderBarnardaC clearskies$barnardaSky;
+
+    @Inject(
         method = "render(FLnet/minecraft/client/multiplayer/WorldClient;Lnet/minecraft/client/Minecraft;)V",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Tessellator;setColorRGBA_F(FFFF)V", remap = true),
+        at = @At("HEAD"),
+        cancellable = true,
         require = 0)
-    private void clearskies$marsAtmosphere(Args args) {
-        SkyUnifier.logHookOnce("GalaxySpace-Mars-Atmosphere");
+    private void clearskies$useBarnardaCSky(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
+        SkyUnifier.logHookOnce("GalaxySpace-Mars-Replace");
         if (SkyUnifier.shouldUnify(ClearSkiesConfig.galacticraftSky)) {
-            final float[] s = SkyUnifier.skyColor();
-            args.set(0, s[0]);
-            args.set(1, s[1]);
-            args.set(2, s[2]);
+            if (clearskies$barnardaSky == null) {
+                clearskies$barnardaSky = new SkyProviderBarnardaC();
+            }
+            clearskies$barnardaSky.render(partialTicks, world, mc);
+            ci.cancel();
         }
     }
 }
