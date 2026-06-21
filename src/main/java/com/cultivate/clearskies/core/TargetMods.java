@@ -23,6 +23,9 @@ public enum TargetMods implements ITargetMod {
     GALAXYSPACE(new TargetModBuilder()
         .setTargetClass("galaxyspace.core.render.sky.SkyProviderBase")),
 
+    GALAXYSPACE_MARS(new TargetModBuilder()
+        .setTargetClass("galaxyspace.SolarSystem.planets.mars.dimension.sky.SkyProviderMars")),
+
     AMUNRA(new TargetModBuilder()
         .setTargetClass("de.katzenpapst.amunra.world.SkyProviderDynamic")),
 

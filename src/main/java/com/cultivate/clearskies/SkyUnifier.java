@@ -40,14 +40,26 @@ public final class SkyUnifier {
 
     private SkyUnifier() {}
 
-    /** One-shot diagnostic line per context: confirms a hook fired and the config it saw. */
+    /** One-shot diagnostic line per context+dimension: confirms a hook fired in a given dimension. */
     public static void logHookOnce(String context) {
-        if (LOGGED.add(context)) {
+        final String key = context + "@dim" + currentDimension();
+        if (LOGGED.add(key)) {
             ClearSkies.LOG.info(
-                "[Clear Skies] '{}' sky hook reached. enabled={}, blendMode={}, botaniaSky={}, galacticraftSky={}, amunRaSky={}, twilightForestSky={}",
-                context, ClearSkiesConfig.enabled, ClearSkiesConfig.blendMode, ClearSkiesConfig.botaniaSky,
-                ClearSkiesConfig.galacticraftSky, ClearSkiesConfig.amunRaSky, ClearSkiesConfig.twilightForestSky);
+                "[Clear Skies] '{}' sky hook reached (dim {}). enabled={}, blendMode={}, botaniaSky={}, galacticraftSky={}, amunRaSky={}, twilightForestSky={}",
+                context, currentDimension(), ClearSkiesConfig.enabled, ClearSkiesConfig.blendMode,
+                ClearSkiesConfig.botaniaSky, ClearSkiesConfig.galacticraftSky, ClearSkiesConfig.amunRaSky,
+                ClearSkiesConfig.twilightForestSky);
         }
+    }
+
+    /** The sky color captured at the most recent dome draw (for recoloring custom atmosphere geometry). */
+    public static float[] skyColor() {
+        return sky;
+    }
+
+    /** @return true if custom sky geometry should be flattened to the sky color (unify mode, enabled). */
+    public static boolean shouldUnify(boolean modToggle) {
+        return ClearSkiesConfig.enabled && modToggle && !ClearSkiesConfig.blendMode;
     }
 
     /**

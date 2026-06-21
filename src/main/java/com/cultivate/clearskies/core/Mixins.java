@@ -40,6 +40,11 @@ public enum Mixins implements IMixins {
         .setPhase(Phase.LATE)
         .addRequiredMod(TargetMods.GALAXYSPACE)),
 
+    GALAXYSPACE_MARS_SKY(new MixinBuilder("Unify GalaxySpace's Mars atmosphere (custom render path)")
+        .addClientMixins("MixinGSSkyProviderMars")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.GALAXYSPACE_MARS)),
+
     AMUNRA_SKY(new MixinBuilder("Unify AmunRa's planet skies")
         .addClientMixins("MixinAmunRaSkyProviderDynamic")
         .setPhase(Phase.LATE)
