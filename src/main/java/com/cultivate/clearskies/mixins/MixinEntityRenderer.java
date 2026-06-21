@@ -11,26 +11,37 @@ import com.cultivate.clearskies.SkyUnifier;
 import net.minecraft.client.renderer.EntityRenderer;
 
 /**
- * In unify mode, sets the framebuffer clear color to the captured sky color.
+ * Drives the framebuffer clear color and the terrain fog color to the captured sky color, so the sky is
+ * uniform with no leftover band even when a dimension's natural fog color differs from its sky color.
  *
- * <p>{@code updateFogColor} computes the fog color and calls {@code glClearColor} with it; the world is
- * cleared to that color just afterwards. By re-issuing {@code glClearColor} with the sky color at the
- * tail, the background that shows through at the horizon also becomes the sky color, so unify mode has
- * no leftover band there. (The sky dome itself is flattened separately by disabling its fog in
- * {@link SkyUnifier#onDome()}; terrain fog is intentionally left untouched.)</p>
+ * <ul>
+ *   <li>{@code updateFogColor} computes the fog color and calls {@code glClearColor}; re-issuing it with
+ *       the sky color makes the background that shows at the horizon match the sky.</li>
+ *   <li>{@code setupFog} pushes the fog color into GL ({@code glFog(GL_FOG_COLOR, ...)}) for terrain;
+ *       re-issuing it with the sky color makes distant terrain haze to the sky color instead of the
+ *       dimension's own fog (this is what fixes e.g. the orange band at the Mars horizon).</li>
+ * </ul>
  *
- * <p>Only fires for the dimension {@link SkyUnifier} just captured a sky color for (see
- * {@link SkyUnifier#fogOverride()}), so blended/unhandled dimensions keep their normal background. Uses a
- * plain {@code glClearColor} call only — no field shadows — to stay robust across mappings.</p>
+ * <p>Both only fire for the dimension {@link SkyUnifier} just captured a sky color for, so unhandled
+ * dimensions keep their normal fog. Plain GL calls only — no field shadows — to stay robust across
+ * mappings. The sky dome itself is flattened separately by disabling its fog in {@link SkyUnifier#onDome()}.</p>
  */
 @Mixin(EntityRenderer.class)
 public abstract class MixinEntityRenderer {
 
     @Inject(method = "updateFogColor(F)V", at = @At("TAIL"))
     private void clearskies$matchClearColorToSky(float partialTicks, CallbackInfo ci) {
-        final float[] color = SkyUnifier.fogOverride();
+        final float[] color = SkyUnifier.fogColor();
         if (color != null) {
             GL11.glClearColor(color[0], color[1], color[2], 0.0F);
+        }
+    }
+
+    @Inject(method = "setupFog(IF)V", at = @At("TAIL"))
+    private void clearskies$matchFogToSky(int fogMode, float partialTicks, CallbackInfo ci) {
+        final float[] color = SkyUnifier.fogColor();
+        if (color != null) {
+            GL11.glFog(GL11.GL_FOG_COLOR, SkyUnifier.fogColorBuffer(color));
         }
     }
 }

@@ -74,8 +74,7 @@ restart needed):
 
 | Option | Default | Effect |
 |--------|---------|--------|
-| `Enabled` | `true` | Master switch. On = vanilla sky is unified (no horizon border). Off = Clear Skies does nothing. |
-| `Blend instead of unify` | `false` | **false (Unify):** whole sky becomes one flat color — the **sky color** (e.g. the blue), not the drab fog color. **true (Blend):** keep the natural sky→horizon gradient but smooth out the hard line (the ground is recolored to the horizon/fog color so it joins seamlessly). Applies to every dimension. |
+| `Enabled` | `true` | Master switch. On = the sky is unified to one flat color (the sky color, e.g. the blue) with no horizon border. Off = Clear Skies does nothing. |
 | `Botania sky` | `true` | Also unify Botania's Garden of Glass sky. |
 | `Galacticraft sky` | `true` | Also unify Galacticraft (Moon/Mars) **and** GalaxySpace planet skies (incl. PersonalSpace borrowed skies). |
 | `AmunRa sky` | `true` | Also unify AmunRa's planet/mothership skies. |

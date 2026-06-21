@@ -24,16 +24,6 @@ public class ClearSkiesConfig {
     public static boolean enabled = true;
 
     @Config.Comment({
-        "How to remove the border:",
-        " false = Unify: make the whole sky one flat color (the sky color, e.g. the blue).",
-        " true  = Blend: keep the natural sky->horizon gradient but smooth out the hard line",
-        "         (the ground is recolored to the horizon/fog color so it joins seamlessly).",
-        "Applies to every dimension Clear Skies handles." })
-    @Config.DefaultBoolean(false)
-    @Config.Name("Blend instead of unify")
-    public static boolean blendMode = false;
-
-    @Config.Comment({
         "Also unify Botania's Garden of Glass (Skyblock) sky.",
         "No effect when the mod is disabled or Botania is not installed." })
     @Config.DefaultBoolean(true)
