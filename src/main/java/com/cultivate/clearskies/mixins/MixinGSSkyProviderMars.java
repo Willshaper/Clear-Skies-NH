@@ -42,7 +42,7 @@ public abstract class MixinGSSkyProviderMars {
         require = 0)
     private void clearskies$useBarnardaCSky(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("GalaxySpace-Mars-Replace");
-        if (SkyUnifier.shouldUnify(ClearSkiesConfig.galacticraftSky)) {
+        if (ClearSkiesConfig.enabled) {
             if (clearskies$barnardaSky == null) {
                 clearskies$barnardaSky = new SkyProviderBarnardaC();
             }

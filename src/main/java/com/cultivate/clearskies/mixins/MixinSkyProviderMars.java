@@ -28,7 +28,7 @@ public abstract class MixinSkyProviderMars {
         require = 0)
     private void clearskies$unifyMarsDome(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("GC-Mars-Dome");
-        if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
+        if (ClearSkiesConfig.enabled) {
             SkyUnifier.onDome();
         }
     }
@@ -41,7 +41,7 @@ public abstract class MixinSkyProviderMars {
         require = 0)
     private void clearskies$unifyMarsGround(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("GC-Mars-Ground");
-        if (ClearSkiesConfig.enabled && ClearSkiesConfig.galacticraftSky) {
+        if (ClearSkiesConfig.enabled) {
             SkyUnifier.onGround();
         }
     }

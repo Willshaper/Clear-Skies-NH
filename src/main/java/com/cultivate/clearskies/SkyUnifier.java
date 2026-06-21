@@ -45,10 +45,8 @@ public final class SkyUnifier {
     public static void logHookOnce(String context) {
         final String key = context + "@dim" + currentDimension();
         if (LOGGED.add(key)) {
-            ClearSkies.LOG.info(
-                "[Clear Skies] '{}' sky hook reached (dim {}). enabled={}, botaniaSky={}, galacticraftSky={}, amunRaSky={}, twilightForestSky={}",
-                context, currentDimension(), ClearSkiesConfig.enabled, ClearSkiesConfig.botaniaSky,
-                ClearSkiesConfig.galacticraftSky, ClearSkiesConfig.amunRaSky, ClearSkiesConfig.twilightForestSky);
+            ClearSkies.LOG.info("[Clear Skies] '{}' sky hook reached (dim {}). enabled={}",
+                context, currentDimension(), ClearSkiesConfig.enabled);
         }
     }
 
@@ -75,11 +73,6 @@ public final class SkyUnifier {
     /** The sky color captured at the most recent dome draw (for recoloring custom atmosphere geometry). */
     public static float[] skyColor() {
         return sky;
-    }
-
-    /** @return true if custom sky geometry should be flattened to the sky color (mod enabled + toggle on). */
-    public static boolean shouldUnify(boolean modToggle) {
-        return ClearSkiesConfig.enabled && modToggle;
     }
 
     /**

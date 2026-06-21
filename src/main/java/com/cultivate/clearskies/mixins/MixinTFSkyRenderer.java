@@ -35,7 +35,7 @@ public abstract class MixinTFSkyRenderer {
         require = 0)
     private void clearskies$tfDome(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("TwilightForest-Dome");
-        if (ClearSkiesConfig.enabled && ClearSkiesConfig.twilightForestSky) {
+        if (ClearSkiesConfig.enabled) {
             SkyUnifier.onDome();
         }
     }
@@ -48,7 +48,7 @@ public abstract class MixinTFSkyRenderer {
         require = 0)
     private void clearskies$tfGround(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("TwilightForest-Ground");
-        if (ClearSkiesConfig.enabled && ClearSkiesConfig.twilightForestSky) {
+        if (ClearSkiesConfig.enabled) {
             SkyUnifier.onGround();
         }
     }

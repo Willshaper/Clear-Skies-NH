@@ -34,7 +34,7 @@ public abstract class MixinAmunRaSkyProviderDynamic {
         require = 0)
     private void clearskies$amunRaDome(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("AmunRa-Dome");
-        if (ClearSkiesConfig.enabled && ClearSkiesConfig.amunRaSky) {
+        if (ClearSkiesConfig.enabled) {
             SkyUnifier.onDome();
         }
     }
@@ -47,7 +47,7 @@ public abstract class MixinAmunRaSkyProviderDynamic {
         require = 0)
     private void clearskies$amunRaGround(float partialTicks, WorldClient world, Minecraft mc, CallbackInfo ci) {
         SkyUnifier.logHookOnce("AmunRa-Ground");
-        if (ClearSkiesConfig.enabled && ClearSkiesConfig.amunRaSky) {
+        if (ClearSkiesConfig.enabled) {
             SkyUnifier.onGround();
         }
     }

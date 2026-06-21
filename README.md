@@ -74,14 +74,12 @@ restart needed):
 
 | Option | Default | Effect |
 |--------|---------|--------|
-| `Enabled` | `true` | Master switch. On = the sky is unified to one flat color (the sky color, e.g. the blue) with no horizon border. Off = Clear Skies does nothing. |
-| `Botania sky` | `true` | Also unify Botania's Garden of Glass sky. |
-| `Galacticraft sky` | `true` | Also unify Galacticraft (Moon/Mars) **and** GalaxySpace planet skies (incl. PersonalSpace borrowed skies). |
-| `AmunRa sky` | `true` | Also unify AmunRa's planet/mothership skies. |
-| `Twilight Forest sky` | `true` | Also unify the Twilight Forest sky. |
+| `Enabled` | `true` | The only option. On = every sky Clear Skies handles is unified to one flat color (the sky color) with no horizon border. Off = Clear Skies does nothing. |
 
-(Dimensions that render with the vanilla sky and only tint the fog — e.g. Witchery's Spirit World,
-Thaumcraft's Outer Lands — follow the master `Enabled` switch and need no toggle of their own.)
+A single master switch unifies all supported skies — vanilla (incl. Witchery's Spirit World and
+Thaumcraft's Outer Lands, which render vanilla-style), Botania (Garden of Glass), Galacticraft &
+GalaxySpace planets (incl. PersonalSpace borrowed skies; Mars renders the Barnarda C sky), AmunRa, and
+Twilight Forest.
 
 Changes apply **live** — Clear Skies re-reads its config as soon as you close the in-game config menu,
 and also reads it at startup.
