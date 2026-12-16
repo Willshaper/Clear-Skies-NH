@@ -80,9 +80,11 @@ Runs in GTNH 2.9.2 with Angelica 2.2.50 and GTNHLib 0.12.13.
 
 ## Install
 
-Drop `clearskies-<version>.jar` into your `mods` folder alongside GTNHLib and UniMixins. Prebuilt jars
-for every version are kept in `releases/`; after a build it's in `build/libs/` (use the plain jar,
-**not** the `-dev` or `-sources` one). It's client-side only, so the server doesn't need it.
+Download `clearskies-<version>.jar` from the
+[latest release](https://github.com/Willshaper/Clear-Skies-NH/releases/latest) and drop it into your
+`mods` folder alongside GTNHLib and UniMixins. If you build it yourself, the jar is in `build/libs/`
+(use the plain jar, **not** the `-dev` or `-sources` one). It's client-side only, so the server
+doesn't need it.
 
 ## Configuration
 
