@@ -42,3 +42,6 @@ build-log*.txt
 
 # Local compile-only mod jars (other mods, not redistributed)
 libs/
+
+# Prebuilt jars stay on disk; published versions go to GitHub Releases
+releases/
